@@ -11,7 +11,7 @@ const sharp = require('sharp');
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'assets-src');
 const OUT = path.join(ROOT, 'public', 'img');
-const WIDTHS = [480, 800, 1200, 1800];
+const WIDTHS = [480, 800, 1200, 1600, 1800];
 const LOGOS = new Set(['ChatGPT-Image-May-9-2026-11_42_47-PM.png', 'alif-grpup-hd-logo-e1794301161187.png']);
 
 const base = (f) => f.replace(/\.[a-z0-9]+$/i, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
@@ -51,7 +51,7 @@ const base = (f) => f.replace(/\.[a-z0-9]+$/i, '').replace(/[^a-z0-9]+/gi, '-').
     const sizes = [];
     for (const h of [56, 112]) {
       const w = Math.round((meta.width / meta.height) * h);
-      await sharp(trimmed).resize({ height: h }).webp({ quality: 92, alphaQuality: 100 }).toFile(path.join(OUT, `${name}-${h}.webp`));
+      await sharp(trimmed).resize({ height: h }).webp({ quality: 80, alphaQuality: 90 }).toFile(path.join(OUT, `${name}-${h}.webp`));
       await sharp(trimmed).resize({ height: h }).png({ compressionLevel: 9 }).toFile(path.join(OUT, `${name}-${h}.png`));
       sizes.push({ h, w });
     }

@@ -5,7 +5,7 @@
 %>
 <section class="hero dark" id="top">
   <div class="hero__slides" aria-hidden="true">
-    <% h.hero.slides.forEach(function (s, i) { %><div class="hero__slide<%= i === 0 ? ' is-on' : '' %>"><%- pic(s, { sizes: '100vw', cls: 'cover', eager: i === 0 }) %></div><% }) %>
+    <% h.hero.slides.forEach(function (s, i) { %><div class="hero__slide<%= i === 0 ? ' is-on' : '' %>"><%- pic(s, { sizes: '100vw', cls: 'cover', eager: i === 0, low: i > 0 }) %></div><% }) %>
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
   <canvas class="hero__net" aria-hidden="true"></canvas>
