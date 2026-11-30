@@ -46,7 +46,7 @@ function staticForms(html) {
 
 /* Static hosts (GitHub Pages) cannot send headers, so the same policy as server.js goes into a <meta> tag. */
 const FORM_ORIGIN = ENDPOINT ? ` ${new URL(ENDPOINT).origin}` : '';
-const CSP = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'${FORM_ORIGIN}; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'${FORM_ORIGIN}`;
+const CSP = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'${FORM_ORIGIN}; frame-src 'self' https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'${FORM_ORIGIN}`;
 const withCsp = (html) => html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${CSP}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`);
 
 function write(file, data) {

@@ -45,7 +45,7 @@ app.use(helmet({
       'img-src': ["'self'", 'data:'],
       'font-src': ["'self'"],
       'connect-src': ["'self'"],
-      'frame-src': ['https://maps.google.com', 'https://www.google.com'],
+      'frame-src': ["'self'", 'https://maps.google.com', 'https://www.google.com'],
       'object-src': ["'none'"],
       'base-uri': ["'self'"],
       'form-action': ["'self'"],
@@ -68,6 +68,7 @@ app.use(compression());
 const longCache = { maxAge: '365d', immutable: true };
 app.use('/fonts', express.static(path.join(PUBLIC, 'fonts'), longCache));
 app.use('/img', express.static(path.join(PUBLIC, 'img'), { maxAge: '30d' }));
+app.use('/mm2h-flipbook', express.static(path.join(PUBLIC, 'mm2h-flipbook'), { maxAge: '1h' }));   // standalone flipbook (has its own index.html)
 app.use('/css', express.static(path.join(PUBLIC, 'css'), { maxAge: IS_PROD ? '365d' : 0 }));
 app.use('/js', express.static(path.join(PUBLIC, 'js'), { maxAge: IS_PROD ? '365d' : 0 }));
 app.use(express.static(PUBLIC, { maxAge: '1h', index: false }));

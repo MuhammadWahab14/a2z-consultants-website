@@ -40,7 +40,7 @@ const attr = (html, re) => Array.from(html.matchAll(re), (m) => m[1]);
     const h1 = (r.body.match(/<h1[\s>]/g) || []).length;
     if (h1 !== 1) problems.push(`${p}: expected 1 <h1>, found ${h1}`);
     if (!/<meta name="description" content="[^"]{20,}/.test(r.body)) problems.push(`${p}: missing/short meta description`);
-    if (!/<link rel="canonical"/.test(r.body)) problems.push(`${p}: missing canonical`);
+    if (!p.startsWith('/mm2h-flipbook/') && !/<link rel="canonical"/.test(r.body)) problems.push(`${p}: missing canonical`); // the flipbook is a standalone mini-app
     for (const img of r.body.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(img[0])) problems.push(`${p}: <img> without alt`);
 
     const hrefs = attr(r.body, /<a\b[^>]*\shref="([^"]*)"/g);

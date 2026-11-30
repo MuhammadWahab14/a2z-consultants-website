@@ -240,3 +240,7 @@
 .interest .contact__form h2 { margin-bottom: 14px; }
 .mnote { padding-block: 40px; }
 .mnote__text { font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+.flipframe { max-width: 1180px; margin-inline: auto; border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(160deg, var(--snow), var(--ice)); box-shadow: var(--shadow); }
+.flipframe iframe { display: block; width: 100%; height: clamp(560px, 86vh, 940px); border: 0; }
+.flipframe__link { margin-top: 18px; text-align: center; }
