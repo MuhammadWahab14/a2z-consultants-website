@@ -80,5 +80,32 @@
     ],
     "outcome": "A clean, high value exit that rewards your years of hard work and ensures a professional transition.",
     "heroImage": "/wp-content/uploads/2026/05/business-people-working-with-ipad-high-angle-scaled.jpg"
+  },
+  {
+    "id": "mm2h",
+    "slug": "mm2h",
+    "view": "mm2h",
+    "lifecycle": false,
+    "n": "04",
+    "name": "MM2H",
+    "code": "Malaysia My Second Home",
+    "icon": "globe",
+    "intro": "Residence in Malaysia through the Malaysia My Second Home programme: Platinum, Gold, Silver and the Special Financial Zone.",
+    "tagline": "Long-term residence in Malaysia, explained clearly",
+    "tagline2": "Know the requirements. Register your interest.",
+    "headline": "Find the MM2H category that fits your plans",
+    "paragraphs": [
+      "Malaysia My Second Home is a long-term residence programme, not a citizenship scheme. Each category has its own fixed deposit, pass duration and property requirement, so the right choice depends on your age, family and plans.",
+      "We help you compare the categories, understand the commitments before you make them, and register your interest so our team can guide you through the next steps."
+    ],
+    "keySolutions": [
+      "Category comparison: Platinum, Gold, Silver and SFZ",
+      "Special Financial Zone guidance",
+      "Document checklist and preparation",
+      "Step-by-step application guidance"
+    ],
+    "outcome": "A clear, informed decision on whether and how to apply.",
+    "heroImage": "/wp-content/uploads/2026/05/partnership-scaled.jpg",
+    "metaTitle": "MM2H: Malaysia My Second Home"
   }
 ]

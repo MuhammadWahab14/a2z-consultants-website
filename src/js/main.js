@@ -134,6 +134,13 @@ function initSlides() {
   }, 6500);
 }
 
+/* ---------- "Register interest" buttons preselect their category in the MM2H form ---------- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-pick]');
+  const select = b && document.getElementById('mm2h-category');
+  if (select) select.value = b.dataset.pick;
+});
+
 /* ---------- smooth in-page anchors (offset handled by scroll-padding) ---------- */
 function initAnchors() {
   document.addEventListener('click', (e) => {

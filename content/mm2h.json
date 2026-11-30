@@ -1,0 +1,98 @@
+{
+  "disclaimer": "Figures reflect the information supplied to us for 2026 and are subject to the prevailing official Malaysia My Second Home requirements, which can change. Approval is decided by the Malaysian authorities and cannot be guaranteed. MM2H is a residence programme and does not grant citizenship.",
+  "intro": [
+    "Malaysia My Second Home (MM2H) is Malaysia's long-term residence programme for foreign nationals. It lets you and your family live in Malaysia for an extended period, without changing nationality.",
+    "The programme began in 1996 as the Silver Hair Programme for foreign retirees and was renamed MM2H in 2002, widening it to families, professionals and investors. Today it is one of Asia's leading long-term residence programmes.",
+    "There are four categories (Platinum, Gold, Silver and the Special Financial Zone), each with its own fixed deposit, pass duration and property requirement. Our team helps you work out which one fits, and what each step involves."
+  ],
+  "facts": [
+    { "value": "4", "label": "Categories", "text": "Platinum, Gold, Silver and Special Financial Zone." },
+    { "value": "USD 32,000", "label": "Lowest fixed deposit", "text": "Special Financial Zone, principal applicant aged 50 and above." },
+    { "value": "5 to 20", "label": "Years of residence pass", "text": "Renewable, depending on the category." }
+  ],
+  "tiersTitle": "Four categories, one clear comparison",
+  "tiersSub": "Compare the fixed deposit, pass duration and property requirement for each MM2H category.",
+  "tiers": [
+    {
+      "id": "platinum", "name": "Platinum", "badge": "Highest tier",
+      "summary": "The only category with the right to work and run a business, and the longest pass.",
+      "deposit": "USD 1,000,000", "duration": "20 years (renewable)", "property": "From RM 2,000,000", "minAge": "25", "work": "Allowed",
+      "suitable": ["High-net-worth individuals", "Entrepreneurs and business owners who want to be active in Malaysia", "Those seeking long-term stability and maximum flexibility"],
+      "notSuitable": ["Those looking for citizenship", "Individuals with a limited budget", "Retirees who do not plan to work or run a business"]
+    },
+    {
+      "id": "gold", "name": "Gold", "badge": "Long-term stability",
+      "summary": "A stable home base for families and retirees, with a 15-year pass.",
+      "deposit": "USD 500,000", "duration": "15 years (renewable)", "property": "From RM 1,000,000", "minAge": "25", "work": "Not allowed",
+      "suitable": ["Families and retirees seeking a stable home base", "Those wanting a balance of lifestyle and long-term value", "Individuals not planning to work or run a business"],
+      "notSuitable": ["Those with a lower budget", "Individuals who need to work in Malaysia", "Those seeking citizenship"]
+    },
+    {
+      "id": "silver", "name": "Silver", "badge": "Most accessible",
+      "summary": "A flexible, accessible entry for first-time applicants and budget-conscious families.",
+      "deposit": "USD 150,000", "duration": "5 years (renewable)", "property": "From RM 600,000", "minAge": "25", "work": "Not allowed",
+      "suitable": ["Those seeking a flexible lifestyle entry", "First-time and budget-conscious applicants", "Individuals not planning to work or run a business"],
+      "notSuitable": ["Those needing to work or run a business", "Those with a higher budget who want a longer pass", "Those seeking citizenship"]
+    },
+    {
+      "id": "sfz", "name": "Special Financial Zone", "short": "SFZ", "badge": "Lowest entry cost",
+      "summary": "The lowest entry cost, for applicants who want a base in a designated economic zone.",
+      "deposit": "USD 65,000 (age 21 to 49) or USD 32,000 (age 50 and above)", "duration": "10 years (renewable)", "property": "Subject to state policy", "minAge": "21", "work": "Not allowed",
+      "suitable": ["Young professionals and investors aged 21 and above", "Retirees seeking a lower deposit requirement", "Those interested in a specific economic zone"],
+      "notSuitable": ["Those looking for national property flexibility", "Individuals who need to work anywhere in Malaysia", "Those seeking citizenship"]
+    }
+  ],
+  "commonTitle": "Included with every category",
+  "common": [
+    "Bring your spouse, children and parents",
+    "Access to education for your family",
+    "Access to premium healthcare",
+    "Applications must be submitted through an authorised MM2H agent"
+  ],
+  "sfz": {
+    "label": "Special Financial Zone",
+    "title": "The Special Financial Zone: the strategic entry",
+    "text": [
+      "The Special Financial Zone (SFZ) category is a distinct MM2H route with the lowest fixed deposit, designed around designated economic zones such as Forest City in Johor, close to the Malaysia–Singapore Second Link.",
+      "The lower deposit comes with specific conditions on residence, property and annual stay, so it suits applicants who genuinely plan to establish a base in the zone."
+    ],
+    "points": [
+      { "k": "Fixed deposit", "v": "USD 65,000 for the principal applicant aged 21 to 49, or USD 32,000 aged 50 and above" },
+      { "k": "Qualifying residence", "v": "Purchase of a qualifying property in the zone after approval; the floor price follows state policy" },
+      { "k": "Minimum stay", "v": "90 cumulative days in Malaysia each year" },
+      { "k": "Residence pass", "v": "10-year multiple-entry pass for the principal applicant and eligible dependants, subject to passport validity and renewal requirements" }
+    ],
+    "fitTitle": "Is the SFZ category right for you?",
+    "fit": [
+      "You are at least 21 years old",
+      "You can place the required fixed deposit for your age band",
+      "You are prepared to own a residence in the zone after approval",
+      "You can plan around the 90-day annual stay"
+    ]
+  },
+  "processTitle": "How the application works",
+  "processSub": "Six steps from first review to settling in. We reconfirm the requirements in force before you commit to anything.",
+  "process": [
+    { "t": "Application", "d": "Submit your documents for an eligibility check." },
+    { "t": "Review and approval", "d": "The authorities process your application." },
+    { "t": "Endorsement letter", "d": "You receive a conditional approval letter." },
+    { "t": "Medical check, insurance and fixed deposit", "d": "Complete the medical check-up and insurance, and place the fixed deposit with a Malaysian bank." },
+    { "t": "Visa issuance", "d": "Final payments are made and the visa is endorsed." },
+    { "t": "Settle in Malaysia", "d": "Begin your new life in Malaysia." }
+  ],
+  "docsTitle": "Documents you will need",
+  "docs": [
+    "Passport copy (all pages)",
+    "Passport-sized photograph",
+    "Personal information form",
+    "Curriculum vitae or applicant profile",
+    "Proof of financial capability",
+    "Six months of bank statements",
+    "Letter of good conduct or police clearance",
+    "Marriage certificate (if applicable)",
+    "Birth certificates for dependants (if applicable)"
+  ],
+  "docsNote": "Documents not in English need a certified true copy and an official English translation.",
+  "formTitle": "Register your interest in MM2H",
+  "formSub": "Tell us which category you are considering and when you would like to move. A member of our team will contact you with the next steps."
+}

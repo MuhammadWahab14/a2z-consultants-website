@@ -12,7 +12,7 @@ const content = require('./lib/content');
 const helpers = require('./lib/helpers');
 const { handleEnquiry } = require('./lib/enquiry');
 
-const { site, home, about, forms, team, stages, services, nav, neighbours, stats } = content;
+const { site, home, about, forms, team, mm2h, stages, services, nav, neighbours, stats } = content;
 const legal = require('./content/legal.json');
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -33,7 +33,7 @@ app.set('x-powered-by', false);
 app.set('strict routing', true);
 if (!IS_PROD) app.set('view cache', false);
 
-app.locals = Object.assign(app.locals, helpers, { site, home, about, forms, team, stages, services, nav, stats, legal, baseUrl: BASE_URL });
+app.locals = Object.assign(app.locals, helpers, { site, home, about, forms, team, mm2h, stages, services, nav, stats, legal, baseUrl: BASE_URL });
 
 app.use(helmet({
   contentSecurityPolicy: {
@@ -136,13 +136,13 @@ app.get('/about/', (req, res) => render(res, 'about', {
 
 app.get('/practice-areas/', (req, res) => render(res, 'practice-areas', {
   key: 'practice-areas', title: 'Practice Areas', path: '/practice-areas/', nav: '/practice-areas/',
-  description: `${services.length} advisory services across business creation, growth and managed exit, from business setup and UBO/AML compliance to valuation and transactions.`,
+  description: snip(`${services.length} services across business creation, growth, managed exit and Malaysia MM2H residency, from business setup and UBO/AML compliance to valuation.`),
   jsonld: [crumbLd([['Home', '/'], ['Practice Areas', '/practice-areas/']])],
 }));
 
 stages.forEach((stage) => {
-  app.get(stage.url, (req, res) => render(res, 'stage', {
-    key: `stage-${stage.id}`, title: stage.name, path: stage.url, nav: '/practice-areas/',
+  app.get(stage.url, (req, res) => render(res, stage.view || 'stage', {
+    key: `stage-${stage.id}`, title: stage.metaTitle || stage.name, path: stage.url, nav: '/practice-areas/',
     description: snip(`${stage.name} (${stage.code}): ${stage.intro}`),
     jsonld: [crumbLd([['Home', '/'], ['Practice Areas', '/practice-areas/'], [stage.name, stage.url]])],
   }, { stage }));
@@ -188,7 +188,7 @@ app.get('/thank-you/', (req, res) => render(res, 'thank-you', {
 
 /* ---------------------------------------------------------------- forms */
 const enquiryLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false,
+  windowMs: 15 * 60 * 1000, limit: Number(process.env.ENQUIRY_RATE_LIMIT) || 10, standardHeaders: true, legacyHeaders: false,
   message: { ok: false, message: 'Too many submissions. Please try again in a few minutes or call us.' },
 });
 app.post('/api/enquiry', enquiryLimiter, handleEnquiry);

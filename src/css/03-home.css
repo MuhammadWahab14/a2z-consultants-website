@@ -193,3 +193,4 @@
 /* guard against decorative offsets creating sideways scroll on small screens */
 main { overflow-x: clip; }
 @media (max-width: 980px) { .why__art::before { inset: 8% 0 -5% 6%; } }
+.sechead--on-dark .sechead__sub { color: rgba(255, 255, 255, 0.78); }

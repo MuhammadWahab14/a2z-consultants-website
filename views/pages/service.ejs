@@ -6,13 +6,13 @@
       <p class="eyebrow reveal"><%= service.tagline %></p>
       <% service.body.forEach(function (p, i) { %><p class="<%= i === 0 ? 'lead ' : '' %>prose reveal"><%= i === 0 && p.startsWith(service.summary) ? p.slice(service.summary.length).trim() : p %></p><% }) %>
       <div class="svcpage__cta reveal">
-        <a class="btn btn--navy btn--lg" href="/get-a-consultation/">Request this service <svg class="i"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn--navy btn--lg" href="<%= service.stageInfo.id === 'mm2h' ? '#register' : '/get-a-consultation/' %>">Request this service <svg class="i"><use href="#i-arrow-right"/></svg></a>
         <a class="btn btn--ghost btn--lg" href="/contact/">Ask a question</a>
       </div>
     </article>
     <aside class="svcpage__side reveal" data-delay="1">
       <div class="sidecard">
-        <h2 class="mono">In this stage</h2>
+        <h2 class="mono">In this <%= service.stageInfo.lifecycle === false ? 'category' : 'stage' %></h2>
         <ul class="sidelist">
           <% service.stageInfo.services.forEach(function (s) { %><li><a href="<%= s.url %>"<%- s.slug === service.slug ? ' aria-current="page"' : '' %>><%= s.title %></a></li><% }) %>
         </ul>
@@ -27,6 +27,8 @@
     </aside>
   </div>
 </section>
+
+<% if (service.stageInfo.id === 'mm2h') { %><%- include('../partials/mm2h-form') %><% } %>
 
 <section class="section pn">
   <div class="wrap pn__grid">

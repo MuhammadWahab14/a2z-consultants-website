@@ -477,5 +477,98 @@
         ]
       }
     ]
+  },
+  "mm2h": {
+    "button": "Register my interest",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "text",
+        "required": true,
+        "placeholder": "Your name"
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "email",
+        "required": true,
+        "placeholder": "Your email address"
+      },
+      {
+        "name": "phone",
+        "label": "Phone / WhatsApp",
+        "type": "tel",
+        "required": true,
+        "placeholder": "With country code"
+      },
+      {
+        "name": "country",
+        "label": "Country of residence",
+        "type": "select",
+        "required": false,
+        "placeholder": "Select country"
+      },
+      {
+        "name": "age",
+        "label": "Principal applicant age",
+        "type": "select",
+        "required": false,
+        "options": [
+          "Below 21",
+          "21 to 49",
+          "50 or above"
+        ],
+        "placeholder": "Select age band"
+      },
+      {
+        "name": "category",
+        "label": "Category of interest",
+        "type": "select",
+        "required": false,
+        "options": [
+          "Not sure yet",
+          "Platinum",
+          "Gold",
+          "Silver",
+          "Special Financial Zone (SFZ)"
+        ],
+        "placeholder": "Select category"
+      },
+      {
+        "name": "applying",
+        "label": "Who would be included?",
+        "type": "select",
+        "required": false,
+        "options": [
+          "Just me",
+          "Me and my spouse",
+          "Me, spouse and children",
+          "Family including parents"
+        ],
+        "placeholder": "Select"
+      },
+      {
+        "name": "timeline",
+        "label": "When do you plan to move?",
+        "type": "select",
+        "required": false,
+        "options": [
+          "Within 3 months",
+          "3 to 6 months",
+          "6 to 12 months",
+          "Just exploring"
+        ],
+        "placeholder": "Select"
+      },
+      {
+        "name": "message",
+        "label": "Anything you would like us to know?",
+        "type": "textarea",
+        "required": false,
+        "rows": 4,
+        "placeholder": "Optional"
+      }
+    ]
   }
 }

@@ -1,0 +1,110 @@
+<%
+  const heroActions = '<a class="btn btn--sky btn--lg" href="#register">Register your interest <svg class="i"><use href="#i-arrow-right"/></svg></a><a class="btn btn--glass btn--lg" href="#categories">Compare categories</a>';
+%>
+<%- include('../partials/phero', { eyebrow: 'Specialised programme · ' + stage.code, title: 'Malaysia My Second Home (MM2H)', lead: stage.tagline, image: stage.heroImage, crumbs: [['Practice areas', '/practice-areas/'], [stage.name]], actions: heroActions }) %>
+
+<section class="section" id="overview">
+  <div class="wrap split">
+    <div class="split__copy reveal">
+      <p class="eyebrow">The programme</p>
+      <h2>A long-term residence in Malaysia, not citizenship</h2>
+      <% mm2h.intro.forEach(function (p) { %><p class="prose"><%= p %></p><% }) %>
+    </div>
+    <ul class="mfacts reveal" data-delay="1">
+      <% mm2h.facts.forEach(function (f) { %>
+      <li><span class="mono"><%= f.label %></span><b><%= f.value %></b><p><%= f.text %></p></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--mist" id="categories" aria-labelledby="cat-title">
+  <div class="wrap">
+    <header class="sechead reveal">
+      <p class="eyebrow">Categories</p>
+      <h2 id="cat-title"><%= mm2h.tiersTitle %></h2>
+      <p class="sechead__sub"><%= mm2h.tiersSub %></p>
+    </header>
+    <ul class="tiers">
+      <% mm2h.tiers.forEach(function (t, i) { %>
+      <li class="tier tier--<%= t.id %> reveal" data-delay="<%= i % 4 %>">
+        <p class="tier__badge mono"><%= t.badge %></p>
+        <h3><%= t.name %></h3>
+        <p class="tier__sum"><%= t.summary %></p>
+        <dl class="tier__facts">
+          <div><dt>Fixed deposit</dt><dd><%= t.deposit %></dd></div>
+          <div><dt>Residence pass</dt><dd><%= t.duration %></dd></div>
+          <div><dt>Property purchase</dt><dd><%= t.property %></dd></div>
+          <div><dt>Minimum age</dt><dd><%= t.minAge %></dd></div>
+          <div><dt>Work and business</dt><dd><%= t.work %></dd></div>
+        </dl>
+        <details class="tier__more">
+          <summary>Who is it for?</summary>
+          <p class="mono">Suitable for</p>
+          <ul class="ticks"><% t.suitable.forEach(function (x) { %><li><svg class="i"><use href="#i-check"/></svg><span><%= x %></span></li><% }) %></ul>
+          <p class="mono">Not suitable for</p>
+          <ul class="dots"><% t.notSuitable.forEach(function (x) { %><li><%= x %></li><% }) %></ul>
+        </details>
+        <a class="btn btn--navy btn--block" href="#register" data-pick="<%= t.id === 'sfz' ? 'Special Financial Zone (SFZ)' : t.name %>">Register interest</a>
+      </li>
+      <% }) %>
+    </ul>
+
+    <div class="common reveal">
+      <h3 class="mono"><%= mm2h.commonTitle %></h3>
+      <ul><% mm2h.common.forEach(function (c) { %><li><svg class="i"><use href="#i-check"/></svg><span><%= c %></span></li><% }) %></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sfz" aria-labelledby="sfz-title">
+  <div class="wrap split split--rev">
+    <div class="split__copy reveal">
+      <p class="eyebrow"><%= mm2h.sfz.label %></p>
+      <h2 id="sfz-title"><%= mm2h.sfz.title %></h2>
+      <% mm2h.sfz.text.forEach(function (p) { %><p class="prose"><%= p %></p><% }) %>
+      <dl class="sfzlist">
+        <% mm2h.sfz.points.forEach(function (p) { %><div><dt><%= p.k %></dt><dd><%= p.v %></dd></div><% }) %>
+      </dl>
+    </div>
+    <aside class="sidecard sidecard--navy dark reveal" data-delay="1">
+      <h2><%= mm2h.sfz.fitTitle %></h2>
+      <ul class="ticks"><% mm2h.sfz.fit.forEach(function (x) { %><li><svg class="i"><use href="#i-check"/></svg><span><%= x %></span></li><% }) %></ul>
+      <a class="btn btn--sky btn--block" href="#register" data-pick="Special Financial Zone (SFZ)">Check my circumstances</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--navy" id="process" aria-labelledby="proc-title">
+  <div class="wrap">
+    <header class="sechead sechead--on-dark reveal">
+      <p class="eyebrow">Process</p>
+      <h2 id="proc-title"><%= mm2h.processTitle %></h2>
+      <p class="sechead__sub"><%= mm2h.processSub %></p>
+    </header>
+    <ol class="msteps">
+      <% mm2h.process.forEach(function (s, i) { %>
+      <li class="reveal" data-delay="<%= i % 3 %>"><span class="mono"><%= String(i + 1).padStart(2, '0') %></span><h3><%= s.t %></h3><p><%= s.d %></p></li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="documents" aria-labelledby="docs-title">
+  <div class="wrap split">
+    <div class="split__copy reveal">
+      <p class="eyebrow">Checklist</p>
+      <h2 id="docs-title"><%= mm2h.docsTitle %></h2>
+      <p class="prose"><%= mm2h.docsNote %></p>
+    </div>
+    <ul class="docs reveal" data-delay="1">
+      <% mm2h.docs.forEach(function (d) { %><li><svg class="i"><use href="#i-file"/></svg><span><%= d %></span></li><% }) %>
+    </ul>
+  </div>
+</section>
+
+<%- include('../partials/mm2h-form') %>
+
+<section class="section mnote">
+  <div class="wrap narrow"><p class="mnote__text"><%= mm2h.disclaimer %></p></div>
+</section>

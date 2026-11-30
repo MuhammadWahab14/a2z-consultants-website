@@ -13,6 +13,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'a2z-forms-'));
 const enquiry = require('../lib/enquiry');
 const dataFile = path.join(__dirname, '..', 'data', 'enquiries.jsonl');
 const before = fs.existsSync(dataFile) ? fs.readFileSync(dataFile, 'utf8') : null;
+process.env.ENQUIRY_RATE_LIMIT = '20'; // the test submits more than the default 10 per 15 minutes
 const app = require('../server');
 
 let base; let fails = 0;
@@ -43,6 +44,10 @@ const old = String(Date.now() - 10000);
   r = await post({ form: 'consultation', started: old, name: 'A B', email: 'ab@example.com', phone: '+97150000000', country: 'United Arab Emirates', description: 'Trading company', services: ['Business Plan', 'Not a real option'], newsletter: 'yes' });
   ok(r.status === 200 && r.json.ok, 'consultation form accepts valid submission');
 
+  r = await post({ form: 'mm2h', started: old, name: 'M M', email: 'mm@example.com', phone: '+60123456789', country: 'Malaysia', age: '50 or above', category: 'Special Financial Zone (SFZ)', applying: 'Just me', timeline: 'Within 3 months' });
+  ok(r.status === 200 && r.json.ok, 'MM2H interest form accepts valid submission');
+  r = await post({ form: 'mm2h', started: old, name: 'M M', email: 'mm@example.com' });
+  ok(r.status === 422 && r.json.errors.phone, 'MM2H interest form requires a phone number');
   r = await post({ form: 'home', started: old, name: '', email: 'nope', phone: 'abc' });
   ok(r.status === 422 && r.json.errors && r.json.errors.name && r.json.errors.email && r.json.errors.phone, 'invalid input returns 422 with per-field errors');
 
@@ -70,7 +75,7 @@ const old = String(Date.now() - 10000);
   ok(last && last.values.services.length === 1 && last.values.services[0] === 'Business Plan', 'unknown checkbox options are dropped');
 
   let limited = false;
-  for (let i = 0; i < 12 && !limited; i++) { const x = await post({ form: 'home', started: old, name: 'R', email: 'r@example.com', phone: '+971500000000' }); if (x.status === 429) limited = true; }
+  for (let i = 0; i < 25 && !limited; i++) { const x = await post({ form: 'home', started: old, name: 'R', email: 'r@example.com', phone: '+971500000000' }); if (x.status === 429) limited = true; }
   ok(limited, 'rate limiter kicks in after repeated submissions');
 
   server.close();
