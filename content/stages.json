@@ -54,10 +54,36 @@
     "heroImage": "/wp-content/uploads/2026/05/business-executives-having-meeting-scaled.jpg"
   },
   {
+    "id": "trade-finance",
+    "slug": "trade-finance-banking-facilities-advisory",
+    "lifecycle": false,
+    "n": "03",
+    "name": "Trade Finance & Banking Facilities Advisory",
+    "code": "Trade & Banking Support",
+    "icon": "briefcase",
+    "intro": "Advisory and support for letters of credit, standby letters of credit and the banking facilities a business relies on for trade and working capital.",
+    "tagline": "Trade Finance & Banking: support for the facilities your business relies on",
+    "serviceCount": 3,
+    "tagline2": "Structure Well. Apply Right. Stay Funded.",
+    "headline": "Trade finance and banking facilities, handled with care",
+    "paragraphs": [
+      "Trading and funding depend on the right instruments and facilities from your banks. Letters of credit, standby letters of credit and credit facilities each have their own requirements, documents and timelines.",
+      "We help you understand what each instrument is for, prepare what the bank asks for, and keep your facilities in good order through applications and renewals."
+    ],
+    "keySolutions": [
+      "Letter of Credit (LC) Advisory & Support",
+      "Standby Letter of Credit (SBLC) Advisory & Support",
+      "Banking Facility Application & Renewal Support"
+    ],
+    "outcome": "Clear, well-prepared trade finance and banking facilities that support your business.",
+    "heroImage": "/wp-content/uploads/2026/05/business-man-working-office-desktop-scaled.jpg",
+    "metaTitle": "Trade Finance & Banking Facilities Advisory"
+  },
+  {
     "id": "exit",
     "slug": "managed-exit",
     "page": "managed-exit",
-    "n": "03",
+    "n": "04",
     "name": "Managed Exit",
     "code": "The Harvest",
     "icon": "flag",
@@ -86,7 +112,7 @@
     "slug": "mm2h",
     "view": "mm2h",
     "lifecycle": false,
-    "n": "04",
+    "n": "05",
     "name": "MM2H",
     "code": "Malaysia My Second Home",
     "icon": "globe",

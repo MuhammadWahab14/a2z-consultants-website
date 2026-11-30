@@ -249,6 +249,45 @@
     "heroImage": "/wp-content/uploads/2026/05/businessmen-hands-white-table-with-documents-drafts-1-scaled.jpg"
   },
   {
+    "slug": "letter-of-credit-lc-advisory-support",
+    "stage": "trade-finance",
+    "order": 1,
+    "title": "Letter of Credit (LC) Advisory & Support",
+    "summary": "Guidance on using letters of credit in your trade transactions.",
+    "tagline": "Structure Well. Apply Right. Stay Funded.",
+    "body": [
+      "Guidance on using letters of credit in your trade transactions. A letter of credit is a bank undertaking that supports payment between a buyer and a seller. Our Letter of Credit (LC) Advisory & Support services help you understand how it works and how it fits your transaction.",
+      "We support you in preparing the information and documents your bank asks for, reviewing the terms before you commit, and keeping the process organised from request to settlement."
+    ],
+    "heroImage": "/wp-content/uploads/2026/05/business-man-working-office-desktop-scaled.jpg"
+  },
+  {
+    "slug": "standby-letter-of-credit-sblc-advisory-support",
+    "stage": "trade-finance",
+    "order": 2,
+    "title": "Standby Letter of Credit (SBLC) Advisory & Support",
+    "summary": "Guidance on standby letters of credit as a payment or performance assurance.",
+    "tagline": "Structure Well. Apply Right. Stay Funded.",
+    "body": [
+      "Guidance on standby letters of credit as a payment or performance assurance. A standby letter of credit is a bank undertaking that can be called on if an obligation is not met. Our Standby Letter of Credit (SBLC) Advisory & Support services help you understand when one is useful and what is involved.",
+      "We support you in preparing the request and documents, reviewing the terms, and coordinating with your bank so the instrument fits your commercial arrangement."
+    ],
+    "heroImage": "/wp-content/uploads/2026/05/business-man-working-office-desktop-scaled.jpg"
+  },
+  {
+    "slug": "banking-facility-application-renewal-support",
+    "stage": "trade-finance",
+    "order": 3,
+    "title": "Banking Facility Application & Renewal Support",
+    "summary": "Support with applying for and renewing your business banking facilities.",
+    "tagline": "Structure Well. Apply Right. Stay Funded.",
+    "body": [
+      "Support with applying for and renewing your business banking facilities. Banks review applications and renewals closely, and well-prepared submissions save time. Our Banking Facility Application & Renewal Support services help you present your business clearly.",
+      "We support you in preparing the documents and information your bank requires, understanding the conditions of each facility, and keeping renewals on schedule."
+    ],
+    "heroImage": "/wp-content/uploads/2026/05/business-man-working-office-desktop-scaled.jpg"
+  },
+  {
     "slug": "business-ip-valuation-advisory",
     "stage": "exit",
     "order": 1,
