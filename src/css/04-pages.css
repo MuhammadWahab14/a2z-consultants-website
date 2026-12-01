@@ -3,7 +3,7 @@
    ========================================================================== */
 
 /* ---------- page hero ---------- */
-.phero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); padding: calc(var(--strip) + var(--hdr-h) + 72px) 0 clamp(56px, 8vw, 104px); }
+.phero { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); padding: calc(var(--strip) + var(--hdr-h) + 56px) 0 clamp(44px, 6vw, 76px); }
 .phero__bg { position: absolute; inset: 0; z-index: -2; }
 .phero__bg img { width: 100%; height: 100%; object-fit: cover; }
 .phero__shade { position: absolute; inset: 0; z-index: -1; background: radial-gradient(800px 400px at 90% 0%, rgba(102, 204, 255, 0.3), transparent 60%), linear-gradient(100deg, rgba(0, 31, 63, 0.97) 0%, rgba(0, 31, 63, 0.86) 55%, rgba(0, 31, 63, 0.6) 100%); }
@@ -20,12 +20,12 @@
 .crumbs [aria-current] { color: var(--ice); font-weight: 600; }
 
 /* ---------- practice areas hub ---------- */
-.jump { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(40px, 6vw, 72px); }
+.jump { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(28px, 4vw, 48px); }
 .jump a { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); font-family: var(--font-head); font-weight: 700; color: var(--navy); text-decoration: none; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
 .jump a:hover { background: var(--mist); border-color: var(--sky); transform: translateY(-2px); }
 .jump .mono { color: var(--blue); }
 .jump small { min-width: 26px; height: 26px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--navy); color: #fff; font-size: 0.75rem; font-weight: 700; }
-.pa__stage + .pa__stage { margin-top: clamp(56px, 8vw, 104px); }
+.pa__stage + .pa__stage { margin-top: clamp(40px, 5.5vw, 72px); }
 .pa__head { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
 .pa__n { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: var(--navy); color: var(--sky); font-size: 1.25rem; }
 .pa__head h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
@@ -178,10 +178,6 @@
 .tcard__body .mono { margin-top: 6px; font-size: 0.7rem; color: var(--blue); }
 .tcard__head { margin-top: 8px; font-size: 0.86rem; line-height: 1.4; color: var(--muted); }
 .tgrid--5 .tcard__body h4 { font-size: 1rem; }
-.team__bp { margin-top: clamp(32px, 4vw, 56px); padding: 22px 26px; border-radius: var(--r); background: #fff; border: 1px dashed rgba(0, 71, 171, 0.35); display: grid; gap: 6px; }
-.team__bp .mono { color: var(--blue); }
-.team__bp p { color: var(--muted); font-weight: 500; }
-.team__more { margin-top: 36px; }
 @media (max-width: 1100px) { .tgrid--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .tgrid--3, .tgrid--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tcard__body { padding: 14px 14px 18px; } .tcard__body h4 { font-size: 0.98rem; } }
 @media (max-width: 340px) { .tgrid--3, .tgrid--5 { grid-template-columns: minmax(0, 1fr); } }

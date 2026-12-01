@@ -9,11 +9,10 @@
     { "slug": "tahir-ali", "name": "Tahir Ali", "role": "Partner" }
   ],
   "directors": [
-    { "slug": "m-ashraf-diwan", "name": "M. Ashraf Diwan", "role": "Director & COO, Alif Group" },
+    { "slug": "m-ashraf-diwan", "name": "M. Ashraf Diwan", "role": "COO, Alif Group" },
     { "slug": "dr-farrukh-habib", "name": "Dr. Farrukh Habib", "role": "Director", "head": "Head of Fintech & Technology and Head of Shariah Advisory" },
     { "slug": "naveed-khatri", "name": "Naveed Khatri", "role": "Director", "head": "Head of Assurance" },
     { "slug": "alia-noor", "name": "Alia Noor", "role": "Director", "head": "Head of Taxation & Compliance" },
-    { "slug": "syed-sarmad-zaman", "name": "Syed Sarmad Zaman", "role": "Director" }
-  ],
-  "businessPartners": ["Malaya Corporation", "Famos Trustee Ltd.", "JCube Capital Partners Pte. Ltd.", "QNE Optimum Sdn. Bhd."]
+    { "slug": "syed-sarmad-zaman-2", "name": "Syed Sarmad Zaman", "role": "Director" }
+  ]
 }

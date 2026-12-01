@@ -65,7 +65,7 @@ p { text-wrap: pretty; }
 
 .wrap { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
 .narrow { max-width: 860px; }
-.section { padding-block: clamp(64px, 9vw, 128px); position: relative; }
+.section { padding-block: clamp(48px, 6vw, 84px); position: relative; }
 .section--mist { background: var(--mist); }
 .section--navy { background: linear-gradient(160deg, var(--navy) 0%, #0c2c7c 100%); }
 .dark, .section--navy { color: rgba(255, 255, 255, 0.86); }

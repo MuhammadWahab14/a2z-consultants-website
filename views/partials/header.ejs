@@ -31,14 +31,15 @@
     <div class="hdr__actions">
       <a class="pill" href="tel:<%= site.phoneTel %>"><svg class="i"><use href="#i-phone"/></svg><span><%= site.phone %></span></a>
       <a class="btn btn--sky btn--sm" href="/get-a-consultation/">Get a consultation</a>
-      <a class="hdr__group" href="<%= site.group.url %>" target="_blank" rel="noopener" aria-label="<%= site.group.name %> (opens in a new tab)"><%- logo('logo-alif', 40) %></a>
+      <a class="hdr__group" href="<%= site.group.url %>" target="_blank" rel="noopener" aria-label="<%= site.group.name %> (opens in a new tab)"><%- logo('logo-alif-light', 44, 'alif--on-dark') %><%- logo('logo-alif', 40, 'alif--on-light') %></a>
     </div>
 
+    <a class="hdr__group hdr__group--m" href="<%= site.group.url %>" target="_blank" rel="noopener" aria-label="<%= site.group.name %> (opens in a new tab)"><%- logo('logo-alif-light', 40, 'alif--on-dark') %><%- logo('logo-alif', 36, 'alif--on-light') %></a>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="i i--open"><use href="#i-menu"/></svg><svg class="i i--close"><use href="#i-close"/></svg></button>
   </div>
 
   <div class="mega" id="mega" role="region" aria-label="Practice areas">
-    <div class="mega__grid">
+    <div class="mega__grid" style="--cols:<%= stages.length %>">
       <% stages.forEach(function (st) { %>
       <section class="mega__col">
         <a class="mega__head" href="<%= st.url %>"><span class="mono"><%= st.n %></span><strong><%= st.name %></strong><em><%= st.code %></em></a>

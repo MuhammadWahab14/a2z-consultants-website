@@ -86,13 +86,15 @@ function initTabs() {
   $$('[data-tabs]').forEach((root) => {
     const tabs = $$('[role="tab"]', root);
     const panels = $$('[role="tabpanel"]', root);
-    const select = (i, focus) => {
+    const select = (i, focus, scroll) => {
       tabs.forEach((t, j) => { const on = i === j; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
       panels.forEach((p, j) => { const on = i === j; p.hidden = !on; p.classList.toggle('is-on', on); });
       if (focus) tabs[i].focus();
+      // phone and tablet: bring the chosen stage to the top so its details are in view right below it
+      if (scroll && window.matchMedia('(max-width: 980px)').matches) setTimeout(() => tabs[i].scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
     };
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(i));
+      t.addEventListener('click', () => select(i, false, true));
       t.addEventListener('keydown', (e) => {
         const k = e.key; const n = tabs.length;
         if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); select((i + 1) % n, true); }
@@ -102,7 +104,7 @@ function initTabs() {
       });
     });
     // open the tab named in the URL hash, e.g. /#panel-growth
-    const m = location.hash.match(/^#(?:panel-|tab-)(\w+)/);
+    const m = location.hash.match(/^#(?:panel-|tab-)([\w-]+)/);
     if (m) { const i = tabs.findIndex((t) => t.id === `tab-${m[1]}`); if (i > -1) select(i); }
   });
 }

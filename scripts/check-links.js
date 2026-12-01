@@ -48,6 +48,7 @@ const attr = (html, re) => Array.from(html.matchAll(re), (m) => m[1]);
       const href = raw.replace(/&amp;/g, '&');
       if (/^(mailto:|tel:|https?:|javascript:)/.test(href)) { if (/^javascript:/.test(href)) problems.push(`${p}: javascript: link`); continue; }
       const [pathPart, hash] = href.split('#');
+      if (/.(pdf|zip)$/i.test(pathPart)) { assets.add(new URL(pathPart, 'http://x' + p).pathname); continue; }   // downloadable files are checked as assets, not crawled as pages
       const target = pathPart === '' ? p : pathPart;
       if (hash !== undefined && hash !== '') anchors.push([p, target, hash]);
       if (!seenPages.has(target) && !queue.includes(target)) queue.push(target);

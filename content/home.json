@@ -49,7 +49,8 @@
             "text": "Setting up the financial backbone from day one."
           }
         ],
-        "image": "/wp-content/uploads/2026/05/engineer-consultant-formal-attire-evaluates-factory-workflow-scaled.jpg"
+        "image": "/wp-content/uploads/2026/05/engineer-consultant-formal-attire-evaluates-factory-workflow-scaled.jpg",
+        "stage": "creation"
       },
       {
         "title": "Business Growth (The Engine Room)",
@@ -67,7 +68,27 @@
             "text": "Standardization to ensure consistency across growing teams."
           }
         ],
-        "image": "/wp-content/uploads/2026/05/business-growth-success-scaled.jpg"
+        "image": "/wp-content/uploads/2026/05/business-growth-success-scaled.jpg",
+        "stage": "growth"
+      },
+      {
+        "stage": "trade-finance",
+        "title": "Trade Finance & Banking Facilities Advisory (Trade & Banking Support)",
+        "cards": [
+          {
+            "title": "Letter of Credit (LC) Advisory & Support",
+            "text": "Guidance on using letters of credit in your trade transactions."
+          },
+          {
+            "title": "Standby Letter of Credit (SBLC) Advisory & Support",
+            "text": "Guidance on standby letters of credit as a payment or performance assurance."
+          },
+          {
+            "title": "Banking Facility Application & Renewal Support",
+            "text": "Support with applying for and renewing your business banking facilities."
+          }
+        ],
+        "image": "/wp-content/uploads/2026/05/business-man-working-office-desktop-scaled.jpg"
       },
       {
         "title": "Managed Exit (The Harvest)",
@@ -85,7 +106,8 @@
             "text": "Managing the end-to-end deal process for the seller."
           }
         ],
-        "image": "/wp-content/uploads/2026/05/it-expert-server-hub-workplace-monitoring-supercomputers-scaled.jpg"
+        "image": "/wp-content/uploads/2026/05/it-expert-server-hub-workplace-monitoring-supercomputers-scaled.jpg",
+        "stage": "exit"
       }
     ]
   },

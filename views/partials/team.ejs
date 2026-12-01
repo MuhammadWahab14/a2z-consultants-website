@@ -1,7 +1,6 @@
 <%
-  /* Team section. Locals: tone ('mist' | ''), moreLink (bool) */
+  /* Team section. Locals: tone ('mist' | '') */
   const toneV = typeof tone !== 'undefined' ? tone : '';
-  const moreV = typeof moreLink !== 'undefined' ? moreLink : false;
 %>
 <section class="section team<%= toneV === 'mist' ? ' section--mist' : '' %>" id="team" aria-labelledby="team-title">
   <div class="wrap">
@@ -31,13 +30,5 @@
       <% }) %>
     </ul>
 
-    <% if (team.businessPartners && team.businessPartners.length) { %>
-    <div class="team__bp reveal">
-      <h3 class="mono">Business partners</h3>
-      <p><%= team.businessPartners.join(' · ') %></p>
-    </div>
-    <% } %>
-
-    <% if (moreV) { %><p class="team__more reveal"><a class="btn btn--navy" href="/about/#team">Meet the team on our About page <svg class="i"><use href="#i-arrow-right"/></svg></a></p><% } %>
   </div>
 </section>
