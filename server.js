@@ -40,11 +40,11 @@ app.use(helmet({
     useDefaults: false,
     directives: {
       'default-src': ["'self'"],
-      'script-src': ["'self'"],
+      'script-src': ["'self'", 'https://www.googletagmanager.com'],
       'style-src': ["'self'", "'unsafe-inline'"],
-      'img-src': ["'self'", 'data:'],
+      'img-src': ["'self'", 'data:', 'https://www.googletagmanager.com', 'https://*.google-analytics.com'],
       'font-src': ["'self'"],
-      'connect-src': ["'self'"],
+      'connect-src': ["'self'", 'https://www.googletagmanager.com', 'https://*.google-analytics.com', 'https://*.analytics.google.com'],
       'frame-src': ["'self'", 'https://maps.google.com', 'https://www.google.com'],
       'object-src': ["'none'"],
       'base-uri': ["'self'"],
@@ -92,6 +92,7 @@ const orgJsonLd = () => ({
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
   areaServed: site.countries,
   parentOrganization: { '@type': 'Organization', name: site.group.name, url: site.group.url },
+  sameAs: [site.group.url],
 });
 
 const crumbLd = (items) => ({
@@ -124,6 +125,7 @@ app.get('/', (req, res) => {
     key: 'home', title: site.name, path: '/', nav: '/', cta: false, bodyClass: 'is-home',
     description: snip(site.description),
     preload: m ? helpers.imgUrl(slide0, 1200) : undefined,
+    preloadSizes: '(max-width: 700px) 300px, 100vw',
     preloadSet: m ? m.widths.map((w) => `/img/${m.name}-${w}.webp ${w}w`).join(", ") : undefined,
     jsonld: [orgJsonLd(), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${BASE_URL}/#website`, url: `${BASE_URL}/`, name: site.name, publisher: { '@id': `${BASE_URL}/#org` } }],
   });
@@ -132,7 +134,7 @@ app.get('/', (req, res) => {
 app.get('/about/', (req, res) => render(res, 'about', {
   key: 'about', title: 'Who We Are', path: '/about/', nav: '/about/',
   description: 'End-to-end consultancy supporting businesses through creation, growth and managed exit, with deep regulatory and commercial expertise.',
-  jsonld: [crumbLd([['Home', '/'], ['Who We Are', '/about/']])],
+  jsonld: [crumbLd([['Home', '/'], ['Who We Are', '/about/']]), ...team.directors.map((d) => ({ '@context': 'https://schema.org', '@type': 'Person', name: d.name, jobTitle: d.role, image: `${BASE_URL}/img/team-${d.slug}-520.webp`, worksFor: { '@id': `${BASE_URL}/#org` } }))],
 }));
 
 app.get('/practice-areas/', (req, res) => render(res, 'practice-areas', {
@@ -152,7 +154,7 @@ stages.forEach((stage) => {
 services.forEach((service) => {
   app.get(service.url, (req, res) => render(res, 'service', {
     key: `service-${service.slug}`, title: service.title, path: service.url, nav: '/practice-areas/',
-    description: snip(`${service.title}: ${service.summary} ${service.body[1] || ''}`),
+    description: snip(`${service.title}: ${service.summary} ${service.body[1] || ''}`.length < 110 ? `${service.title}: ${service.summary}. ${service.stageInfo.name} advisory from A to Z Consultants, a Dubai advisory firm and part of the Alif Group.` : `${service.title}: ${service.summary} ${service.body[1] || ''}`),
     jsonld: [
       crumbLd([['Home', '/'], ['Practice Areas', '/practice-areas/'], [service.stageInfo.name, service.stageInfo.url], [service.title, service.url]]),
       { '@context': 'https://schema.org', '@type': 'Service', name: service.title, description: service.summary, provider: { '@id': `${BASE_URL}/#org` }, areaServed: site.countries, url: `${BASE_URL}${service.url}` },
@@ -174,12 +176,12 @@ app.get('/get-a-consultation/', (req, res) => render(res, 'consultation', {
 
 app.get('/privacy-policy/', (req, res) => render(res, 'legal', {
   key: 'privacy', title: 'Privacy Policy', path: '/privacy-policy/', cta: false,
-  description: 'How A to Z Consultants collects, uses and protects your personal information.',
+  description: 'How A to Z Consultants collects, uses, stores and protects the personal information you share through this website, and the choices and rights you have over it.',
 }, { doc: legal.privacy }));
 
 app.get('/terms-of-use/', (req, res) => render(res, 'legal', {
   key: 'terms', title: 'Terms of Use', path: '/terms-of-use/', cta: false,
-  description: 'The terms that apply when you use the A to Z Consultants website.',
+  description: 'The terms that apply when you use the A to Z Consultants website, including use of content, enquiries and information provided for general guidance only.',
 }, { doc: legal.terms }));
 
 app.get('/thank-you/', (req, res) => render(res, 'thank-you', {
@@ -197,7 +199,7 @@ app.post('/api/enquiry', enquiryLimiter, handleEnquiry);
 /* ---------------------------------------------------------------- SEO files */
 const indexable = () => [
   '/', '/about/', '/practice-areas/', ...stages.map((s) => s.url), ...services.map((s) => s.url),
-  '/contact/', '/get-a-consultation/', '/privacy-policy/', '/terms-of-use/',
+  '/contact/', '/get-a-consultation/', '/privacy-policy/', '/terms-of-use/', '/mm2h-flipbook/',
 ];
 app.get('/sitemap.xml', (req, res) => {
   const body = indexable().map((p) => `  <url><loc>${BASE_URL}${p}</loc></url>`).join('\n');

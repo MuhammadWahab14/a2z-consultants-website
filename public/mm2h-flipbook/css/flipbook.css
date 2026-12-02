@@ -389,3 +389,4 @@ button, a.tb { cursor: pointer; }
 .end__ph { top: 590px; }
 .end__art { height: 150px; }
 .end__art img { object-position: 50% 58%; }
+.end__list span + span { margin-top: 0; }

@@ -157,7 +157,27 @@ function initAnchors() {
   });
 }
 
+/* decorative work (the hero network) starts only after the page has loaded and the browser is idle, so it cannot delay LCP or input */
+const afterLoad = (fn) => {
+  const go = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 1500));
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+};
+
+/* analytics events for Google Tag Manager: no personal data is pushed, only the kind of action */
+function initTracking() {
+  const dl = (window.dataLayer = window.dataLayer || []);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('tel:')) dl.push({ event: 'phone_click' });
+    else if (href.startsWith('mailto:')) dl.push({ event: 'email_click' });
+    else if (a.classList.contains('btn')) dl.push({ event: 'cta_click', cta_text: (a.textContent || '').trim().slice(0, 60) });
+  });
+  if (document.documentElement.dataset.page === 'thank-you') dl.push({ event: 'generate_lead' });
+}
+
 const ready = (fn) => (document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn());
 ready(() => {
-  initHeader(); initReveal(); initTabs(); initRotator(); initSlides(); initAnchors(); initForms(); initHero();
+  initHeader(); initReveal(); initTabs(); initRotator(); initSlides(); initAnchors(); initForms(); initTracking(); afterLoad(initHero);
 });

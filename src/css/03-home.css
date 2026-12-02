@@ -84,7 +84,7 @@
 .tabs__list { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
 .tab { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "n name" "n code"; gap: 0 16px; text-align: left; align-items: center; padding: 18px 22px; border: 1.5px solid var(--line); border-radius: var(--r); background: #fff; color: var(--navy); transition: transform 0.25s var(--ease), background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s; }
 .tab:hover { border-color: var(--sky); transform: translateY(-2px); }
-.tab .mono { grid-area: n; font-size: 1.1rem; color: var(--sky); }
+.tab .mono { grid-area: n; font-size: 1.1rem; color: var(--blue); }
 .tab strong { grid-area: name; font-family: var(--font-head); font-size: 1.08rem; }
 .tab em { grid-area: code; font-style: normal; font-size: 0.82rem; color: var(--muted); }
 .tab.is-on { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: var(--shadow); }

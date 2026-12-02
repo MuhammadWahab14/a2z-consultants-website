@@ -13,11 +13,14 @@ export function initHero() {
     w = r.width; h = r.height;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.max(24, Math.min(70, Math.round((w * h) / 22000)));
+    const n = Math.max(24, Math.min(w < 700 ? 30 : 70, Math.round((w * h) / 22000)));
     pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28, r: Math.random() * 1.6 + 0.8 }));
   }
 
-  function frame() {
+  let last = 0;
+  function frame(now) {
+    if (running && now - last < 32) { raf = requestAnimationFrame(frame); return; } // about 30 frames a second is plenty for a slow drift
+    last = now;
     ctx.clearRect(0, 0, w, h);
     const maxD = 150;
     for (let i = 0; i < pts.length; i++) {
